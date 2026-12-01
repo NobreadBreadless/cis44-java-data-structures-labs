@@ -78,8 +78,8 @@ classDiagram
 
 | Collection | Why It Was Chosen |
 |---|---|
-| `PriorityQueue<Patient>` | The core of the system. `PriorityQueue` is a min-heap by default, so we order patients by severity first, then arrival time (FIFO for tie-breaker), then age bumps. This gives O(log n) for enqueue & dequeue — exactly what an ER needs for always treating the most critical patient first. |
-| `HashMap<String, Patient>` | Provides O(1) average lookup of an active patient by `patientId`. Needed so aging rule can quickly find and update a specific patient's priority without scanning the whole queue. |
+| `PriorityQueue<Patient>` | The core of the system. `PriorityQueue` is a min-heap by default, so we order patients by severity first, then arrival time (FIFO for tie-breaker), then age bumps. O(log n) for enqueue & dequeue. |
+| `HashMap<String, Patient>` | Provides O(1) average lookup of an active patient by `patientId`. Needed so aging rule can quickly find and update a specific patient's priority without scanning the whole thing. |
 | `ArrayList<Patient>` | Used internally to snapshot patients for the aging rule scan, or to store processed patient history. |
 
 ### Ordering Logic (`Patient.compareTo`)
