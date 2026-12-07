@@ -35,6 +35,11 @@ public class EmergencyRoom {
 
         return p;
     }
+
+    // O(1) look up for waiting patient
+    public Patient findPatient(String patientId) {
+        return patientRegistry.get(patientId);
+    }
     
     // Bumps priority for waiting patients
     public void ageRule(long currentTime, long targetWaitThreshold) {
