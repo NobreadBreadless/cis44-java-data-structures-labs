@@ -72,4 +72,16 @@ class UnsortedListMap<K, V> implements MapADT<K, V> {
             return null;
         }
     }
+
+    // Test
+    public static void main(String[] args) {
+            UnsortedListMap<Integer, String> map = new UnsortedListMap<>();
+
+            System.out.println("put(5, \"A\") -> Output: " + map.put(5, "A"));
+            System.out.println("put(7, \"B\") -> Output: " + map.put(7, "B"));
+            System.out.println("put(2, \"C\") -> Output: " + map.put(2, "C"));
+            System.out.println("put(2, \"E\") -> Output: " + map.put(2, "E"));
+            System.out.println("get(7)      -> Output: " + map.get(7));
+            System.out.println("remove(5)   -> Output: " + map.remove(5));
+        }
 }
