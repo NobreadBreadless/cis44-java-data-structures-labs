@@ -79,11 +79,24 @@ class SeparateChainingMap<K, V> implements MapADT<K, V> {
     public static void main(String[] args) {
         SeparateChainingMap<Integer, String> map = new SeparateChainingMap<>();
 
+        System.out.println("--- Standard Ops ---");
         System.out.println("put(5, \"A\") -> Output: " + map.put(5, "A"));
         System.out.println("put(7, \"B\") -> Output: " + map.put(7, "B"));
         System.out.println("put(2, \"C\") -> Output: " + map.put(2, "C"));
         System.out.println("put(2, \"E\") -> Output: " + map.put(2, "E"));
         System.out.println("get(7)      -> Output: " + map.get(7));
         System.out.println("remove(5)   -> Output: " + map.remove(5));
+
+        System.out.println("\n--- Collision Handling (Keys 1, 12, 23 all map to index 1) ---");
+        System.out.println("put(1, \"One\")   -> Output: " + map.put(1, "One"));
+        System.out.println("put(12, \"Twelve\") -> Output: " + map.put(12, "Twelve"));
+        System.out.println("put(23, \"Twenty-Three\") -> Output: " + map.put(23, "Twenty-Three"));
+
+        System.out.println("get(1)  -> Output: " + map.get(1));
+        System.out.println("get(12) -> Output: " + map.get(12));
+        System.out.println("get(23) -> Output: " + map.get(23));
+
+        System.out.println("remove(12) -> Output: " + map.remove(12));
+        System.out.println("get(12)    -> Output: " + map.get(12));
     }
 }
